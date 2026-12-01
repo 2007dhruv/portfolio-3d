@@ -15,6 +15,7 @@ export default function PortfolioCanvas({
   onSelectProject,
   onCharacterGreet,
   onCharacterScreenPos,
+  onSceneReady,
   onWebGLUnsupported,
   isModalOpen,
   isAboutOpen = false,
@@ -385,6 +386,7 @@ export default function PortfolioCanvas({
     let frameSamples = 0;
     let sampleStart = performance.now();
     let didAdaptPerf = false;
+    let signaledReady = false;
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
@@ -506,6 +508,11 @@ export default function PortfolioCanvas({
 
       updateHover();
       renderer.render(scene, camera);
+
+      if (!signaledReady) {
+        signaledReady = true;
+        onSceneReady?.();
+      }
     };
 
     animate();
@@ -539,6 +546,7 @@ export default function PortfolioCanvas({
     onSelectProject,
     onCharacterGreet,
     onCharacterScreenPos,
+    onSceneReady,
     onWebGLUnsupported,
   ]);
 

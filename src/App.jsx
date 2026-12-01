@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import PortfolioCanvas from './components/PortfolioCanvas';
 import FallbackPortfolio from './components/FallbackPortfolio';
+import Preloader from './components/Preloader';
 import { PROJECTS, SITE_CONFIG } from './data/projects';
 import { ambientAudio } from './utils/ambientAudio';
 
@@ -33,6 +34,8 @@ export default function App() {
   const [audioOn, setAudioOn] = useState(false);
   const [themeMode, setThemeMode] = useState('night');
   const [webglDisabled, setWebglDisabled] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+  const [preloaderDone, setPreloaderDone] = useState(false);
   const [greetState, setGreetState] = useState({ visible: false, count: 0 });
 
   const GREETINGS = [
@@ -43,6 +46,15 @@ export default function App() {
 
   const handleWebGLUnsupported = useCallback(() => {
     setWebglDisabled(true);
+    setSceneReady(true);
+  }, []);
+
+  const handleSceneReady = useCallback(() => {
+    setSceneReady(true);
+  }, []);
+
+  const handlePreloaderComplete = useCallback(() => {
+    setPreloaderDone(true);
   }, []);
 
   const handleCharacterGreet = useCallback(() => {
@@ -111,6 +123,11 @@ export default function App() {
 
   return (
     <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#020814] select-none">
+      {/* DG. 0-100% Intro Curtain Preloader (opens bottom-to-top) */}
+      {!preloaderDone && (
+        <Preloader isReady={sceneReady} onComplete={handlePreloaderComplete} />
+      )}
+
       {/* 3D WebGL Scene (or 2D fallback if device has no WebGL) */}
       {webglDisabled ? (
         <FallbackPortfolio onSelectProject={handleSelectProject} />
@@ -123,6 +140,7 @@ export default function App() {
           onSelectProject={handleSelectProject}
           onCharacterGreet={handleCharacterGreet}
           onCharacterScreenPos={handleCharacterScreenPos}
+          onSceneReady={handleSceneReady}
           onWebGLUnsupported={handleWebGLUnsupported}
           isModalOpen={Boolean(selectedProject) || contactOpen || aboutOpen}
           isAboutOpen={aboutOpen}
