@@ -110,7 +110,7 @@ export default function App() {
     : 'border-white/15 bg-white/[0.06] text-white/85 backdrop-blur-md hover:border-white/35 hover:bg-white/12 hover:text-white';
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#020814] select-none">
+    <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#020814] select-none">
       {/* 3D WebGL Scene (or 2D fallback if device has no WebGL) */}
       {webglDisabled ? (
         <FallbackPortfolio onSelectProject={handleSelectProject} />
@@ -129,43 +129,43 @@ export default function App() {
         />
       )}
 
-      {/* Top Navigation Bar */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-center justify-between px-5 py-5 sm:px-9 sm:py-7">
+      {/* Top Navigation Bar (responsive for 360px+ mobile to desktop) */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-4 pt-4 pb-3 sm:px-9 sm:py-7">
         <button
           type="button"
           onClick={backToOverview}
-          className="pointer-events-auto text-lg font-semibold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(2,12,32,0.55)] transition hover:text-sky-200 sm:text-xl"
+          className="pointer-events-auto shrink-0 text-lg font-semibold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(2,12,32,0.55)] transition hover:text-sky-200 sm:text-xl"
         >
           {SITE_CONFIG.brand}
         </button>
 
-        <div className="pointer-events-auto flex items-center gap-2">
+        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setThemeMode((prev) => (prev === 'night' ? 'day' : 'night'))}
             aria-label={isDay ? 'Switch to night mode' : 'Switch to day mode'}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition sm:px-3.5 sm:py-2 ${pillSurfaceClass}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-medium transition sm:px-3.5 sm:py-2 sm:text-xs ${pillSurfaceClass}`}
           >
             {isDay ? (
               <Sun className="h-3.5 w-3.5 text-amber-300" />
             ) : (
               <Moon className="h-3.5 w-3.5 text-sky-300" />
             )}
-            <span>{isDay ? 'Day' : 'Night'}</span>
+            <span className="hidden sm:inline">{isDay ? 'Day' : 'Night'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setAboutOpen(true)}
-            className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition sm:px-4 sm:py-2 ${pillSurfaceClass}`}
+            className={`rounded-full border px-3 py-1.5 text-[11px] font-medium transition sm:px-4 sm:py-2 sm:text-xs ${pillSurfaceClass}`}
           >
-            About me
+            About<span className="hidden sm:inline"> me</span>
           </button>
 
           <button
             type="button"
             onClick={() => setContactOpen(true)}
-            className="rounded-full bg-[#2563eb] px-4 py-1.5 text-xs font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500 sm:px-5 sm:py-2"
+            className="rounded-full bg-[#2563eb] px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500 sm:px-5 sm:py-2 sm:text-xs"
           >
             Let&apos;s talk
           </button>
@@ -174,7 +174,7 @@ export default function App() {
             type="button"
             onClick={toggleAudio}
             aria-label={audioOn ? 'Mute ambient audio' : 'Play ambient audio'}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium backdrop-blur-md transition sm:py-2 ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-medium backdrop-blur-md transition sm:px-3.5 sm:py-2 sm:text-xs ${
               audioOn
                 ? 'border-sky-400/50 bg-sky-500/30 text-white'
                 : pillSurfaceClass
@@ -185,7 +185,7 @@ export default function App() {
             ) : (
               <VolumeX className="h-3.5 w-3.5 text-white/75" />
             )}
-            <span>{audioOn ? 'On' : 'Off'}</span>
+            <span className="hidden sm:inline">{audioOn ? 'On' : 'Off'}</span>
           </button>
         </div>
       </header>
@@ -198,19 +198,22 @@ export default function App() {
           transform: `scale(${heroScale})`,
         }}
       >
-        <div className="text-center drop-shadow-[0_4px_24px_rgba(2,12,35,0.65)]">
-          <h1 className="text-3xl leading-[1.08] font-medium tracking-tight text-white sm:text-5xl md:text-[3.4rem]">
+        <div className="max-w-[215px] text-center drop-shadow-[0_4px_24px_rgba(2,12,35,0.65)] sm:max-w-none">
+          <h1 className="text-[1.75rem] leading-[1.08] font-medium tracking-tight text-white sm:text-5xl md:text-[3.4rem]">
             I&apos;m{' '}
             <span className="font-serif-display text-[1.15em] font-normal italic text-sky-100">
               {SITE_CONFIG.heroName}
             </span>
           </h1>
-          <p className="mt-1 text-2xl leading-[1.12] font-medium tracking-tight text-white/95 sm:text-4xl md:text-[3rem]">
+          <p className="mt-1 text-[1.45rem] leading-[1.12] font-medium tracking-tight text-white/95 sm:text-4xl md:text-[3rem]">
             {SITE_CONFIG.heroRolePrefix}{' '}
             <span className="font-serif-display text-[1.12em] italic text-white">
               {SITE_CONFIG.heroRoleEmphasis}
             </span>{' '}
             {SITE_CONFIG.heroRoleSuffix}
+          </p>
+          <p className="mt-2 text-[11px] font-medium tracking-wide text-sky-200/80 lg:hidden">
+            Data Science &bull; ML &bull; Python
           </p>
         </div>
       </div>
@@ -276,40 +279,66 @@ export default function App() {
         </div>
       )}
 
-      {/* Bottom HUD Bar */}
-      <footer className="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex flex-wrap items-end justify-between gap-4 px-5 py-5 sm:px-9 sm:py-7">
-        {/* Bottom-Left Scroll / Step Prompt */}
-        <div className="pointer-events-auto flex items-center gap-2.5">
+      {/* Bottom HUD Bar (responsive stack on mobile, spread row on desktop) */}
+      <footer className="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex flex-col items-center gap-2.5 px-4 pt-2 pb-4 sm:px-9 sm:py-7 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-4">
+        {/* Top/Left Controls Row on Mobile */}
+        <div className="pointer-events-auto flex w-full items-center justify-between gap-2 md:w-auto md:justify-start">
           {!inGalleryMode ? (
             <button
               type="button"
               onClick={stepIntoWork}
-              className={`animate-scroll-cue inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs transition ${pillSurfaceClass}`}
+              className={`animate-scroll-cue mx-auto inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] transition sm:text-xs md:mx-0 ${pillSurfaceClass}`}
             >
               <ArrowDown className="h-3.5 w-3.5 text-sky-300" />
-              <span>Scroll to step into my work</span>
+              <span>Scroll or tap to step into my work</span>
             </button>
           ) : (
-            <div className="flex items-center gap-2">
-              <div
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs ${pillSurfaceClass}`}
-              >
-                <MousePointerClick className="h-3.5 w-3.5 text-sky-300" />
-                <span>Click a project to open it</span>
+            <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-start">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] sm:px-3.5 sm:text-xs ${pillSurfaceClass}`}
+                >
+                  <MousePointerClick className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+                  <span className="hidden sm:inline">Click a project to open it</span>
+                  <span className="sm:hidden">Tap project or me</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={backToOverview}
+                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[11px] transition sm:px-3 sm:text-xs ${pillSurfaceClass}`}
+                >
+                  <ArrowUp className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Overview</span>
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={backToOverview}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition ${pillSurfaceClass}`}
-              >
-                <ArrowUp className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Overview</span>
-              </button>
+
+              {/* Compact Mobile Orbit Controls */}
+              <div className="flex items-center gap-1 rounded-full border border-white/15 bg-slate-950/55 px-1.5 py-1 backdrop-blur-md md:hidden">
+                <button
+                  type="button"
+                  onClick={() => rotateGallery(-1)}
+                  aria-label="Rotate gallery left"
+                  className="flex h-6 w-6 items-center justify-center rounded-full text-white/80 active:bg-white/15"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <span className="px-1 text-[10px] font-medium tracking-wider text-white/75 uppercase">
+                  Orbit
+                </span>
+                <button
+                  type="button"
+                  onClick={() => rotateGallery(1)}
+                  aria-label="Rotate gallery right"
+                  className="flex h-6 w-6 items-center justify-center rounded-full text-white/80 active:bg-white/15"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           )}
         </div>
 
-        {/* Center Gallery Orbit Controls (shown in 3D Island Mode) */}
+        {/* Desktop Center Gallery Orbit Controls */}
         {inGalleryMode && (
           <div className="pointer-events-auto hidden items-center gap-2 rounded-full border border-white/15 bg-slate-950/55 px-2.5 py-1 backdrop-blur-md md:flex">
             <button
@@ -335,14 +364,14 @@ export default function App() {
         )}
 
         {/* Bottom-Right Social Pill Links */}
-        <nav className="pointer-events-auto flex flex-wrap items-center gap-2">
+        <nav className="pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 md:justify-end">
           {SITE_CONFIG.socials.map((social) => (
             <a
               key={social.label}
               href={social.href}
               target="_blank"
               rel="noreferrer"
-              className={`rounded-full border px-3 py-1.5 text-[11px] font-medium transition ${pillSurfaceClass}`}
+              className={`rounded-full border px-2.5 py-1 text-[10px] font-medium transition sm:px-3 sm:py-1.5 sm:text-[11px] ${pillSurfaceClass}`}
             >
               {social.label}
             </a>

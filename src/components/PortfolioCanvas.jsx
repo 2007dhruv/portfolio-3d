@@ -53,7 +53,41 @@ export default function PortfolioCanvas({
       0.1,
       200
     );
-    camera.position.set(0, 17.5, 1.2);
+
+    // Responsive framing vectors (pull back & widen FOV on portrait mobile screens)
+    const camPosA = new THREE.Vector3(0, 17.6, 1.15);
+    const camPosB = new THREE.Vector3(0, 2.55, 7.6);
+    const lookAtA = new THREE.Vector3(0, 2.1, 0);
+    const lookAtB = new THREE.Vector3(0, 2.25, -2.2);
+
+    const applyResponsiveCamera = () => {
+      const w = container.clientWidth || 1;
+      const h = container.clientHeight || 1;
+      const aspect = w / h;
+      const isPortrait = aspect < 1.0;
+
+      // Widen vertical FOV on narrow portrait phones so concentric rings & island fit cleanly
+      const fov = isPortrait
+        ? THREE.MathUtils.clamp(46 + (1.0 - aspect) * 42, 46, 68)
+        : 46;
+      camera.fov = fov;
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+
+      if (isPortrait) {
+        const pull = THREE.MathUtils.clamp((1.0 - aspect) * 1.4, 0, 1);
+        camPosA.set(0, THREE.MathUtils.lerp(18.5, 25.5, pull), 1.25);
+        camPosB.set(0, THREE.MathUtils.lerp(2.65, 2.9, pull), THREE.MathUtils.lerp(8.2, 10.6, pull));
+        lookAtB.set(0, 2.1, -2.0);
+      } else {
+        camPosA.set(0, 17.6, 1.15);
+        camPosB.set(0, 2.55, 7.6);
+        lookAtB.set(0, 2.25, -2.2);
+      }
+    };
+
+    applyResponsiveCamera();
+    camera.position.copy(camPosA);
 
     // Renderer (adaptive pixel ratio for integrated / no-GPU laptops)
     let renderer;
@@ -169,10 +203,6 @@ export default function PortfolioCanvas({
     const parallaxCurrent = new THREE.Vector2(0, 0);
 
     // Camera flight interpolation vectors
-    const camPosA = new THREE.Vector3(0, 17.6, 1.15);
-    const camPosB = new THREE.Vector3(0, 2.55, 7.6);
-    const lookAtA = new THREE.Vector3(0, 2.1, 0);
-    const lookAtB = new THREE.Vector3(0, 2.25, -2.2);
     const camPos = new THREE.Vector3();
     const lookTarget = new THREE.Vector3();
 
@@ -224,16 +254,19 @@ export default function PortfolioCanvas({
       }
     };
 
-    const onPointerMove = (e) => {
+    const updatePointerCoords = (clientX, clientY) => {
       const rect = container.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      pointerClient.x = e.clientX;
-      pointerClient.y = e.clientY;
+      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      pointerClient.x = clientX;
+      pointerClient.y = clientY;
+    };
 
+    const onPointerMove = (e) => {
+      updatePointerCoords(e.clientX, e.clientY);
       parallaxTarget.set(pointer.x, pointer.y);
 
-      if (isDragging && !isModalOpenRef.current) {
+      if (isDragging && !isModalOpenRef.current && e.pointerType !== 'touch') {
         const dx = e.clientX - lastDragX;
         dragDistance += Math.abs(dx);
         galleryRotationRef.current += dx * 0.0045;
@@ -244,20 +277,27 @@ export default function PortfolioCanvas({
 
     const onPointerDown = (e) => {
       if (isModalOpenRef.current) return;
+      updatePointerCoords(e.clientX, e.clientY);
       isDragging = true;
       dragDistance = 0;
       lastDragX = e.clientX;
     };
 
-    const onPointerUp = () => {
+    const onPointerUp = (e) => {
       if (!isDragging) return;
       isDragging = false;
-      if (dragDistance < 6 && !isModalOpenRef.current) {
-        if (hoveredMesh) {
-          onSelectProject(hoveredMesh.userData.project);
-        } else if (hoveredCharacter) {
-          islandChar.triggerWave();
-          onCharacterGreet?.();
+      if (dragDistance < 10 && !isModalOpenRef.current) {
+        updatePointerCoords(e.clientX, e.clientY);
+        raycaster.setFromCamera(pointer, camera);
+        const cardHits = raycaster.intersectObjects(gallery.hitMeshes, false);
+        if (cardHits.length > 0) {
+          onSelectProject(cardHits[0].object.userData.project);
+        } else {
+          const charHits = raycaster.intersectObjects(islandChar.characterHitMeshes, false);
+          if (charHits.length > 0) {
+            islandChar.triggerWave();
+            onCharacterGreet?.();
+          }
         }
       }
       container.style.cursor =
@@ -311,8 +351,7 @@ export default function PortfolioCanvas({
 
     const onResize = () => {
       if (!container) return;
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
+      applyResponsiveCamera();
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.setPixelRatio(activeDpr);
     };
@@ -478,5 +517,5 @@ export default function PortfolioCanvas({
     onWebGLUnsupported,
   ]);
 
-  return <div ref={containerRef} className="fixed inset-0 h-full w-full" />;
+  return <div ref={containerRef} className="fixed inset-0 h-full w-full touch-none" />;
 }

@@ -22,7 +22,7 @@ export default function AboutModal({ open, onClose, onOpenContact }) {
       onClick={onClose}
     >
       <div
-        className="modal-scroll relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/12 bg-[#071022]/95 p-6 shadow-2xl shadow-sky-950/60 sm:p-8"
+        className="modal-scroll relative max-h-[88dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/12 bg-[#071022]/95 p-5 shadow-2xl shadow-sky-950/60 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

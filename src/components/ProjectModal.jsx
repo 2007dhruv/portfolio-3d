@@ -26,7 +26,7 @@ export default function ProjectModal({ project, onClose, onNavigate }) {
       onClick={onClose}
     >
       <div
-        className="modal-scroll relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/12 bg-[#070f1f]/95 p-5 shadow-2xl shadow-sky-950/60 sm:p-8"
+        className="modal-scroll relative max-h-[88dvh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/12 bg-[#070f1f]/95 p-5 shadow-2xl shadow-sky-950/60 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Control Row (matches the circular top-right icons in the video) */}
