@@ -100,7 +100,7 @@ export default function App() {
     galleryRotationRef.current += dir * ((Math.PI * 2) / 10);
   };
 
-  const heroOpacity = Math.max(0, 1 - scrollProgress * 2.4);
+  const heroOpacity = aboutOpen ? 0 : Math.max(0, 1 - scrollProgress * 2.4);
   const heroScale = 1 - scrollProgress * 0.14;
   const inGalleryMode = scrollProgress > 0.55;
 
@@ -125,12 +125,13 @@ export default function App() {
           onCharacterScreenPos={handleCharacterScreenPos}
           onWebGLUnsupported={handleWebGLUnsupported}
           isModalOpen={Boolean(selectedProject) || contactOpen || aboutOpen}
+          isAboutOpen={aboutOpen}
           themeMode={themeMode}
         />
       )}
 
       {/* Top Navigation Bar (responsive for 360px+ mobile to desktop) */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-4 pt-4 pb-3 sm:px-9 sm:py-7">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 px-4 pt-4 pb-3 sm:px-9 sm:py-7">
         <button
           type="button"
           onClick={backToOverview}
@@ -156,8 +157,12 @@ export default function App() {
 
           <button
             type="button"
-            onClick={() => setAboutOpen(true)}
-            className={`rounded-full border px-3 py-1.5 text-[11px] font-medium transition sm:px-4 sm:py-2 sm:text-xs ${pillSurfaceClass}`}
+            onClick={() => setAboutOpen((prev) => !prev)}
+            className={`rounded-full border px-3 py-1.5 text-[11px] font-medium transition sm:px-4 sm:py-2 sm:text-xs ${
+              aboutOpen
+                ? 'border-white/60 bg-white text-slate-950 shadow-sm'
+                : pillSurfaceClass
+            }`}
           >
             About<span className="hidden sm:inline"> me</span>
           </button>
@@ -279,8 +284,12 @@ export default function App() {
         </div>
       )}
 
-      {/* Bottom HUD Bar (responsive stack on mobile, spread row on desktop) */}
-      <footer className="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex flex-col items-center gap-2.5 px-4 pt-2 pb-4 sm:px-9 sm:py-7 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-4">
+      {/* Bottom HUD Bar (fades out cleanly when About drawer is open so mobile bottom sheet & desktop character stay unobstructed) */}
+      <footer
+        className={`pointer-events-none fixed inset-x-0 bottom-0 z-20 flex flex-col items-center gap-2.5 px-4 pt-2 pb-4 transition-opacity duration-300 sm:px-9 sm:py-7 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-4 ${
+          aboutOpen ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
         {/* Top/Left Controls Row on Mobile */}
         <div className="pointer-events-auto flex w-full items-center justify-between gap-2 md:w-auto md:justify-start">
           {!inGalleryMode ? (
@@ -391,6 +400,7 @@ export default function App() {
           open={aboutOpen}
           onClose={() => setAboutOpen(false)}
           onOpenContact={() => setContactOpen(true)}
+          themeMode={themeMode}
         />
 
         <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />

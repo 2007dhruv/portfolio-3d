@@ -17,11 +17,15 @@ export default function PortfolioCanvas({
   onCharacterScreenPos,
   onWebGLUnsupported,
   isModalOpen,
+  isAboutOpen = false,
   themeMode = 'night',
 }) {
   const containerRef = useRef(null);
   const isModalOpenRef = useRef(isModalOpen);
   isModalOpenRef.current = isModalOpen;
+
+  const isAboutOpenRef = useRef(isAboutOpen);
+  isAboutOpenRef.current = isAboutOpen;
 
   const themeModeRef = useRef(themeMode);
   themeModeRef.current = themeMode;
@@ -57,8 +61,10 @@ export default function PortfolioCanvas({
     // Responsive framing vectors (pull back & widen FOV on portrait mobile screens)
     const camPosA = new THREE.Vector3(0, 17.6, 1.15);
     const camPosB = new THREE.Vector3(0, 2.55, 7.6);
+    const camPosAbout = new THREE.Vector3(0.45, 2.38, 4.75);
     const lookAtA = new THREE.Vector3(0, 2.1, 0);
     const lookAtB = new THREE.Vector3(0, 2.25, -2.2);
+    const lookAtAbout = new THREE.Vector3(1.55, 2.02, -0.3);
 
     const applyResponsiveCamera = () => {
       const w = container.clientWidth || 1;
@@ -79,10 +85,16 @@ export default function PortfolioCanvas({
         camPosA.set(0, THREE.MathUtils.lerp(18.5, 25.5, pull), 1.25);
         camPosB.set(0, THREE.MathUtils.lerp(2.65, 2.9, pull), THREE.MathUtils.lerp(8.2, 10.6, pull));
         lookAtB.set(0, 2.1, -2.0);
+        // Frame full character & island in upper 45% above mobile About bottom sheet
+        camPosAbout.set(0, 2.55, 6.35);
+        lookAtAbout.set(0, 0.25, 0);
       } else {
         camPosA.set(0, 17.6, 1.15);
         camPosB.set(0, 2.55, 7.6);
         lookAtB.set(0, 2.25, -2.2);
+        // Frame character on left third beside desktop right-side About glass drawer
+        camPosAbout.set(0.42, 2.38, 4.8);
+        lookAtAbout.set(1.52, 2.02, -0.25);
       }
     };
 
@@ -199,6 +211,8 @@ export default function PortfolioCanvas({
     let touchLastY = 0;
     let currentScroll = 0;
     let currentGalleryRot = 0;
+    let aboutBlend = 0;
+    let prevAboutOpen = false;
     const parallaxTarget = new THREE.Vector2(0, 0);
     const parallaxCurrent = new THREE.Vector2(0, 0);
 
@@ -439,19 +453,29 @@ export default function PortfolioCanvas({
         galleryRotationRef.current,
         0.085
       );
+      const aboutOpenNow = isAboutOpenRef.current;
+      if (aboutOpenNow && !prevAboutOpen) {
+        islandChar.triggerWave();
+      }
+      prevAboutOpen = aboutOpenNow;
+
+      aboutBlend = THREE.MathUtils.lerp(aboutBlend, aboutOpenNow ? 1 : 0, 0.065);
       parallaxCurrent.lerp(parallaxTarget, 0.06);
 
       onScrollChange(currentScroll);
 
       const smoothT = THREE.MathUtils.smoothstep(currentScroll, 0, 1);
+      const smoothAbout = THREE.MathUtils.smoothstep(aboutBlend, 0, 1);
 
       camPos.lerpVectors(camPosA, camPosB, smoothT);
-      camPos.x += parallaxCurrent.x * THREE.MathUtils.lerp(0.35, 0.85, smoothT);
-      camPos.y += parallaxCurrent.y * THREE.MathUtils.lerp(0.18, 0.35, smoothT);
+      camPos.x += parallaxCurrent.x * THREE.MathUtils.lerp(0.35, 0.85, smoothT) * (1 - smoothAbout * 0.7);
+      camPos.y += parallaxCurrent.y * THREE.MathUtils.lerp(0.18, 0.35, smoothT) * (1 - smoothAbout * 0.7);
+      camPos.lerp(camPosAbout, smoothAbout);
       camera.position.copy(camPos);
 
       lookTarget.lerpVectors(lookAtA, lookAtB, smoothT);
-      lookTarget.x += parallaxCurrent.x * THREE.MathUtils.lerp(0.1, 0.55, smoothT);
+      lookTarget.x += parallaxCurrent.x * THREE.MathUtils.lerp(0.1, 0.55, smoothT) * (1 - smoothAbout * 0.7);
+      lookTarget.lerp(lookAtAbout, smoothAbout);
       camera.lookAt(lookTarget);
 
       // Keep sky dome centered on camera XZ
@@ -475,6 +499,7 @@ export default function PortfolioCanvas({
         scrollT: currentScroll,
         galleryRotation: currentGalleryRot,
         hoveredMesh,
+        aboutBlend: smoothAbout,
       });
 
       particles.rotation.y = elapsed * 0.025;

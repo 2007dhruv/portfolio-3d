@@ -61,6 +61,38 @@
   animation: bubblePop 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes drawerSlideDesktop {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideMobile {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideMobile 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (min-width: 768px) {
+  .animate-drawer-in {
+    animation: drawerSlideDesktop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
 /* Custom sleek scrollbar inside project modal */
 .modal-scroll::-webkit-scrollbar {
   width: 6px;
@@ -71,4 +103,12 @@
 .modal-scroll::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.18);
   border-radius: 9999px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

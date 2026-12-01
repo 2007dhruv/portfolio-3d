@@ -98,12 +98,13 @@ export function createCardGallery() {
   return {
     group,
     hitMeshes,
-    update({ time, scrollT, galleryRotation, hoveredMesh }) {
+    update({ time, scrollT, galleryRotation, hoveredMesh, aboutBlend = 0 }) {
       const smoothT = THREE.MathUtils.smoothstep(scrollT, 0, 1);
+      const cardFade = 1 - aboutBlend * 0.82;
 
       cards.forEach((card) => {
         const isOuter = card.ring === 1;
-        const isHovered = hoveredMesh === card.mesh;
+        const isHovered = hoveredMesh === card.mesh && aboutBlend < 0.2;
 
         // Smooth hover state
         const targetHover = isHovered ? 1 : 0;
@@ -118,7 +119,10 @@ export function createCardGallery() {
         // Radius morphs from concentric ring -> panoramic cylinder around island
         const radiusA = isOuter ? 6.65 : 4.35;
         const radiusB = isOuter ? 10.6 : 8.95;
-        const radius = THREE.MathUtils.lerp(radiusA, radiusB, smoothT) - card.hoverAmount * 0.42 * smoothT;
+        const radius =
+          THREE.MathUtils.lerp(radiusA, radiusB, smoothT) -
+          card.hoverAmount * 0.42 * smoothT +
+          aboutBlend * 2.4;
 
         // Height morphs from flat ring plane -> staggered 2-tier 3D gallery wall
         const yA = (isOuter ? 2.8 : 2.65) + card.hoverAmount * 0.35;
@@ -137,7 +141,8 @@ export function createCardGallery() {
         const scale = baseScale * (1 + card.hoverAmount * 0.09);
         card.mesh.scale.setScalar(scale);
 
-        card.frameMat.opacity = 0.12 + card.hoverAmount * 0.45;
+        card.mesh.material.opacity = 0.96 * cardFade;
+        card.frameMat.opacity = (0.12 + card.hoverAmount * 0.45) * cardFade;
       });
     },
     dispose() {
