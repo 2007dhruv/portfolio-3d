@@ -1,0 +1,102 @@
+{
+  "chunkSeconds": 15,
+  "totalDuration": 234.024,
+  "chunks": [
+    {
+      "index": 0,
+      "file": "/audio/chunk-00.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 1,
+      "file": "/audio/chunk-01.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 2,
+      "file": "/audio/chunk-02.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 3,
+      "file": "/audio/chunk-03.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 4,
+      "file": "/audio/chunk-04.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 5,
+      "file": "/audio/chunk-05.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 6,
+      "file": "/audio/chunk-06.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 7,
+      "file": "/audio/chunk-07.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 8,
+      "file": "/audio/chunk-08.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 9,
+      "file": "/audio/chunk-09.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 10,
+      "file": "/audio/chunk-10.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 11,
+      "file": "/audio/chunk-11.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 12,
+      "file": "/audio/chunk-12.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 13,
+      "file": "/audio/chunk-13.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 14,
+      "file": "/audio/chunk-14.mp3",
+      "bytes": 300480,
+      "duration": 15.024
+    },
+    {
+      "index": 15,
+      "file": "/audio/chunk-15.mp3",
+      "bytes": 173280,
+      "duration": 8.664
+    }
+  ]
+}

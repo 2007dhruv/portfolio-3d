@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { SITE_CONFIG } from '../data/projects';
 
-export default function Preloader({ isReady, onComplete }) {
+export default function Preloader({ isReady, audioProgress = 0, onComplete }) {
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
 
   const isReadyRef = useRef(isReady);
   isReadyRef.current = isReady;
+
+  const audioProgressRef = useRef(audioProgress);
+  audioProgressRef.current = audioProgress;
 
   useEffect(() => {
     let rafId = 0;
@@ -15,15 +18,20 @@ export default function Preloader({ isReady, onComplete }) {
 
     const tick = (now) => {
       const elapsed = now - start;
-      const ceiling = isReadyRef.current ? 100 : 88;
+      // Blend time easing with real 15s-audio chunk download progress
       const minDuration = 1000;
-      const timeProgress = Math.min(1, elapsed / minDuration);
-      const eased = 1 - Math.pow(1 - timeProgress, 2.3);
-      const target = Math.min(ceiling, Math.round(eased * ceiling));
+      const timeFrac = Math.min(1, elapsed / minDuration);
+      const easedTime = 1 - Math.pow(1 - timeFrac, 2.2);
 
-      if (target > lastShown) {
-        lastShown = target;
-        setProgress(target);
+      // Cap at 92% until both 3D scene & first 15s audio chunk are ready (or 9s safety cap)
+      const readyNow = isReadyRef.current || elapsed > 9000;
+      const combinedTarget = readyNow
+        ? Math.round(easedTime * 100)
+        : Math.round(Math.min(92, easedTime * 58 + audioProgressRef.current * 34));
+
+      if (combinedTarget > lastShown) {
+        lastShown = combinedTarget;
+        setProgress(combinedTarget);
       }
 
       if (lastShown < 100) {
@@ -85,7 +93,7 @@ export default function Preloader({ isReady, onComplete }) {
           <span>{progress}%</span>
           <span className="text-white/30">&bull;</span>
           <span className="text-[11px] text-white/50">
-            {progress < 100 ? 'Loading 3D Experience' : 'Ready'}
+            {progress < 100 ? 'Loading 3D & Audio' : 'Ready'}
           </span>
         </div>
       </div>

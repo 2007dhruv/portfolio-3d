@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -32,11 +32,38 @@ export default function App() {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [audioOn, setAudioOn] = useState(false);
+  const [audioLoaded, setAudioLoaded] = useState(false);
+  const [audioProgress, setAudioProgress] = useState(0);
   const [themeMode, setThemeMode] = useState('night');
   const [webglDisabled, setWebglDisabled] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [greetState, setGreetState] = useState({ visible: false, count: 0 });
+
+  useEffect(() => {
+    const unsub = ambientAudio.subscribe(setAudioOn);
+
+    // Preload ONLY first 15s chunk (~293 KB) during initial site load
+    ambientAudio
+      .preloadInitialChunk((p) => setAudioProgress(p))
+      .finally(() => setAudioLoaded(true));
+
+    // Unlock music on first click/tap/keypress if browser autoplay blocks pre-gesture sound
+    const handleFirstGesture = (e) => {
+      if (e.target && e.target.closest && e.target.closest('[data-audio-toggle]')) {
+        return;
+      }
+      ambientAudio.unlockFromGesture();
+    };
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+    window.addEventListener('keydown', handleFirstGesture, { passive: true });
+
+    return () => {
+      unsub();
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
+    };
+  }, []);
 
   const GREETINGS = [
     'Hii! 👋',
@@ -55,6 +82,7 @@ export default function App() {
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderDone(true);
+    ambientAudio.tryAutoStart();
   }, []);
 
   const handleCharacterGreet = useCallback(() => {
@@ -95,9 +123,8 @@ export default function App() {
     [selectedProject]
   );
 
-  const toggleAudio = () => {
-    const active = ambientAudio.toggle();
-    setAudioOn(active);
+  const toggleAudio = async () => {
+    await ambientAudio.toggle();
   };
 
   const stepIntoWork = () => {
@@ -125,7 +152,11 @@ export default function App() {
     <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#020814] select-none">
       {/* DG. 0-100% Intro Curtain Preloader (opens bottom-to-top) */}
       {!preloaderDone && (
-        <Preloader isReady={sceneReady} onComplete={handlePreloaderComplete} />
+        <Preloader
+          isReady={sceneReady && audioLoaded}
+          audioProgress={audioProgress}
+          onComplete={handlePreloaderComplete}
+        />
       )}
 
       {/* 3D WebGL Scene (or 2D fallback if device has no WebGL) */}
@@ -195,6 +226,7 @@ export default function App() {
 
           <button
             type="button"
+            data-audio-toggle="true"
             onClick={toggleAudio}
             aria-label={audioOn ? 'Mute ambient audio' : 'Play ambient audio'}
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-medium backdrop-blur-md transition sm:px-3.5 sm:py-2 sm:text-xs ${
