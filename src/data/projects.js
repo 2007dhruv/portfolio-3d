@@ -45,10 +45,10 @@ export const SITE_CONFIG = {
   },
   // Replace these URLs with your actual profile links
   socials: [
-    { label: 'LinkedIn', platform: 'linkedin', handle: '/in/dhruv-gohel', href: 'https://linkedin.com/in/' },
-    { label: 'GitHub', platform: 'github', handle: '@dhruvgohel', href: 'https://github.com/' },
+    { label: 'LinkedIn', platform: 'linkedin', handle: '/in/dhruv-gohel07', href: 'https://www.linkedin.com/in/dhruv-gohel07/' },
+    { label: 'GitHub', platform: 'github', handle: '@2007dhruv', href: 'https://github.com/2007dhruv' },
     { label: 'Kaggle', platform: 'kaggle', handle: 'kaggle.com/dhruvgohel', href: 'https://www.kaggle.com/' },
-    { label: 'LeetCode', platform: 'leetcode', handle: 'leetcode.com/u/dhruvgohel', href: 'https://leetcode.com/' },
+    { label: 'LeetCode', platform: 'leetcode', handle: 'leetcode.com/u/DhruvGohel03', href: 'https://leetcode.com/u/DhruvGohel03/' },
     { label: 'HackerRank', platform: 'hackerrank', handle: 'hackerrank.com/dhruvgohel', href: 'https://www.hackerrank.com/' },
   ],
 };
@@ -74,7 +74,7 @@ export const PROJECTS = [
     description:
       'End-to-end classification pipeline predicting subscription churn from behavioral and billing cohorts. Includes SMOTE class balancing, hyperparameter tuning, SHAP waterfall explanations, and a lightweight inference API.',
     deliverables: ['Python & Pandas', 'XGBoost', 'SHAP Explainability', 'FastAPI'],
-    liveUrl: 'https://github.com/',
+    liveUrl: 'https://github.com/2007dhruv',
   },
   {
     id: 'eda-retail-pulse',
@@ -118,7 +118,7 @@ export const PROJECTS = [
     description:
       'Building a retrieval-augmented generation pipeline for querying research papers and technical reports with hybrid BM25 + dense vector search and automated hallucination checks.',
     deliverables: ['Sentence Transformers', 'FAISS / Chroma', 'LangChain', 'Streamlit UI'],
-    liveUrl: 'https://github.com/',
+    liveUrl: 'https://github.com/2007dhruv',
   },
   {
     id: 'demand-forecast-ts',
@@ -140,7 +140,7 @@ export const PROJECTS = [
     description:
       'Time-series forecasting benchmark evaluating lag features, rolling statistics, holiday regressors, and walk-forward cross-validation to minimize inventory stockouts.',
     deliverables: ['Time-Series CV', 'LightGBM', 'Prophet', 'Error Diagnostics'],
-    liveUrl: 'https://github.com/',
+    liveUrl: 'https://github.com/2007dhruv',
   },
   {
     id: 'vision-defect-cnn',
@@ -162,7 +162,7 @@ export const PROJECTS = [
     description:
       'Upcoming computer vision project fine-tuning pretrained CNN/ViT backbones on industrial inspection imagery, paired with Grad-CAM overlays to localize surface defects.',
     deliverables: ['PyTorch', 'Data Augmentation', 'Grad-CAM', 'ONNX Export'],
-    liveUrl: 'https://github.com/',
+    liveUrl: 'https://github.com/2007dhruv',
   },
   {
     id: 'credit-risk-scoring',
@@ -184,6 +184,6 @@ export const PROJECTS = [
     description:
       'Planned financial risk model combining Weight-of-Evidence encoding, calibrated logistic & gradient-boosted ensembles, and fairness checks across borrower segments.',
     deliverables: ['Feature Selection', 'Calibration Curves', 'Scikit-learn', 'Model Card'],
-    liveUrl: 'https://github.com/',
+    liveUrl: 'https://github.com/2007dhruv',
   },
 ];
