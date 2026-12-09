@@ -162,28 +162,6 @@ export const PROJECTS = [
     liveUrl: 'https://payalcatering-liard.vercel.app',
   },
   {
-    id: 'portfolio-3d',
-    title: '3D Ocean Portfolio',
-    subtitle: 'Interactive GLSL Ocean & 3D Island Showcase',
-    category: 'WebGL & Creative Dev',
-    status: 'Live on Vercel',
-    year: '2026',
-    client: 'Personal Flagship',
-    headline: 'A living 3D ocean world in the browser',
-    subheadline: 'Custom GLSL water, Day/Night sky & 15s chunked audio',
-    palette: ['#061326', '#1d4ed8', '#38bdf8', '#f0f9ff'],
-    theme: 'fluid-grid',
-    stats: [
-      { label: 'Engine', value: 'Three.js' },
-      { label: 'Audio', value: '15s Chunks' },
-      { label: 'Hosting', value: 'Vercel' },
-    ],
-    description:
-      'Interactive 3D portfolio featuring a custom Gerstner ocean shader, Day/Night atmospheric sky dome, sculpted 3D avatar with click-to-wave animations, and progressive 15-second chunked music streaming.',
-    deliverables: ['Three.js + GLSL', 'React 19', 'Web Audio API', 'Tailwind CSS'],
-    liveUrl: 'https://dhruv-gohel.vercel.app',
-  },
-  {
     id: 'rag-doc-copilot',
     title: 'DocuMind RAG',
     subtitle: 'Domain Q&A with Vector Embeddings & LLMs',

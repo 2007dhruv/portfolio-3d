@@ -66,11 +66,10 @@ const SPRINT_PHASES = [
   {
     phase: 'Phase 2 • Shipped SaaS',
     status: 'Live on Vercel',
-    title: 'Cloud ERP, WebGL & Full-Stack',
+    title: 'Cloud ERP & Full-Stack',
     projects: [
       'DG Billing ERP (React 19 + Turso libSQL)',
       'Payal Catering (Next.js 15 + MySQL)',
-      '3D Ocean Portfolio (Three.js + GLSL)',
     ],
     done: true,
   },
