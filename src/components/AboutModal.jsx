@@ -24,53 +24,64 @@ const TABS = [
 
 const SKILL_GROUPS = [
   {
-    title: 'Core Data & ML',
+    title: 'Computer Vision & ML',
     items: [
       { name: 'Python', level: 'Primary' },
+      { name: 'YOLOv8 & ByteTrack', level: 'Tracking' },
+      { name: 'Keras & PyTorch', level: 'Deep Learning' },
+      { name: 'EasyOCR & OpenCV', level: 'ANPR' },
+    ],
+  },
+  {
+    title: 'Data Science & NLP',
+    items: [
       { name: 'Pandas & NumPy', level: 'Daily' },
-      { name: 'Scikit-learn', level: 'Modeling' },
-      { name: 'XGBoost / LightGBM', level: 'Tabular' },
+      { name: 'Scikit-learn & LGBM', level: 'Tabular' },
+      { name: 'Groq LPU & RAG', level: 'AI / LLM' },
     ],
   },
   {
-    title: 'Deep Learning & NLP',
+    title: 'Full-Stack & 3D Web',
     items: [
-      { name: 'PyTorch', level: 'Vision & DL' },
-      { name: 'RAG & Embeddings', level: 'Building' },
-      { name: 'FAISS / Vector DBs', level: 'Search' },
-    ],
-  },
-  {
-    title: 'Analytics & Engineering',
-    items: [
-      { name: 'SQL', level: 'Queries' },
-      { name: 'Matplotlib / Seaborn', level: 'EDA' },
-      { name: 'Power BI', level: 'BI' },
-      { name: 'FastAPI & Git', level: 'Deploy' },
+      { name: 'React / Next.js', level: 'Frontend' },
+      { name: 'Three.js / WebGL', level: '3D UI' },
+      { name: 'SQL / Turso / MySQL', level: 'Databases' },
+      { name: 'Streamlit & Vercel', level: 'Deploy' },
     ],
   },
 ];
 
 const SPRINT_PHASES = [
   {
-    phase: 'Phase 1 • Weeks 1–3',
-    status: 'Featured Templates Ready',
-    title: 'Tabular ML & E-Commerce EDA',
-    projects: ['ChurnSense ML (XGBoost + SHAP)', 'RetailPulse EDA (SQL + RFM)'],
+    phase: 'Phase 1 • Shipped on GitHub',
+    status: 'Live Repos',
+    title: 'Computer Vision & Spatial AI',
+    projects: [
+      'AI Vehicle Counter (YOLOv8 + ByteTrack)',
+      'ANPR Plate Detection (YOLOv8 + EasyOCR)',
+      "pastIQ (Three.js + Groq LPU • IIT-Gn)",
+    ],
     done: true,
   },
   {
-    phase: 'Phase 2 • Weeks 4–6',
-    status: 'In Active Build',
-    title: 'LLM RAG & Time-Series Forecasting',
-    projects: ['DocuMind RAG (FAISS + Citations)', 'ForecastGrid (LightGBM + Prophet)'],
-    done: false,
+    phase: 'Phase 2 • Shipped SaaS',
+    status: 'Live on Vercel',
+    title: 'Cloud ERP, WebGL & Full-Stack',
+    projects: [
+      'DG Billing ERP (React 19 + Turso libSQL)',
+      'Payal Catering (Next.js 15 + MySQL)',
+      '3D Ocean Portfolio (Three.js + GLSL)',
+    ],
+    done: true,
   },
   {
-    phase: 'Phase 3 • Weeks 7–8',
-    status: 'Planned Month 2',
-    title: 'Computer Vision & Credit Risk',
-    projects: ['SpecCheck Vision (PyTorch + Grad-CAM)', 'RiskLens Score (Calibrated ML)'],
+    phase: 'Phase 3 • Next 60 Days',
+    status: 'In Progress',
+    title: 'LLM RAG & Time-Series ML',
+    projects: [
+      'DocuMind RAG (FAISS + Citations)',
+      'ForecastGrid (LightGBM + Prophet)',
+    ],
     done: false,
   },
 ];
